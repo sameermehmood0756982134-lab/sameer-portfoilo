@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+ 
+</head>
+<body>
+
+
+      <header>
+           <h1>My Portfolio</h1>
+      <nav>
+           <a href="#home">Home</a>
+           <a href="#about">About</a>
+           <a href="#services">Services</a>
+           <a href="#projects">Projects</a>
+           <a href="#contact">Contact</a>
+    </nav>
+    </header>
+    <section id="home" class="hero">
+        <img src="images/pic.jpg" alt="Sameer profile picture">
+     <h1>Hello, I'm Sameer</h1>
+     <p>I am a Web Developer</p>
+     <a href="#contact"  class="btn">Hire Me</a>
+
+    <p>I build websites using HTML, CSS & JavaScript</p>
+    <button onclick="showMessage()">Click Me</button>
+    <p id="demo">Welcome to my website</p>
+    <button onclick="changeText()">Change Text</button>
+    <button onclick="darkMode()">Dark Mode</button>
+    <p id="info">This is extra information</p>
+    <button onclick="toggleInfo()">Hide/Show</button>
+    <a href="https://your-demo-link.com" target="_blank" class="btn">Live Demo</a>
+    <a href="https://github.com/your-repo" target="_blank" class="btn">GitHub Code</a>
+    <p><strong>Skills:</strong> HTML | CSS | JavaScript</p>
+    </section>
+    <section id="about" class="about">
+        <h2>About Me</h2>
+        <p>I am learning web development and building cool website.</p>
+    </section>
+      <hr>
+        <section id="services">
+        <h2>My Services</h2>
+    <ul>
+        <li>Website Design</li>
+        <li>Frontend Development</li>
+        <li>Responsive Design</li>
+    </ul>
+    </section>
+    <section id="projects" class="projects">
+        <h2>My Projects</h2>
+
+
+        <div class="card">
+        <h3>Todo App</h3>
+        <p>A simple task manager using JavaScript </p>
+        <a href="https://your-demo-link.com" target="_blank">Live Demo</a>
+        <a href="https://github.com/your-repo" target="_blank">GitHub Code</a>
+        </div>           
+
+    <div class="card">
+       <h3>Calculator</h3>
+       <p>A Responsive calculator using JavaScript that prefoms basic math operations.</p>
+       <a href="https://your-demo-link.com" target="_blank">Live Demo</a>
+       <a href="https://github.com/your-repo" target="_blank">GitHub Code</a>
+       </div>
+     <div class="card">
+        <h3>Portfolio Website</h3>
+        <a href="https://your-demo-link.com" target="_blank">Live Demo</a>
+        <a href="https://github.com/your-repo" target="_blank">GitHub Code</a>
+        <p>This website built using HTML, CSS & JavaScript</p>
+        </div>
+     <div class="card">
+         <h3>Landing Page</h3>
+         <a href="https://your-demo-link.com" target="_blank">Live Demo</a>
+         <a href="https://github.com/your-repo" target="_blank">GitHub Code</a>
+         <p>A Responsive landing page using HTML & CSS</p>
+         </div>
+     </section>
+     <link href="https://fonts.googleapis.com/css2?family=poppins&display=swap" rel="stylesheet">
+     
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact Me</h2>
+            <a href="mailto:sameermehmood0756982134@gmail.com" class="btn">Email Me</a>
+        <p>Contact via form</p>
+    </div>
+
+        <form onsubmit="submitForm(event)">
+        <input type="text" id="name"placeholder="Your Name"required><br><br>
+        <input type="email" id="email"placeholder="Your Email"required><br><br>
+        <textarea id="message"placeholder="Your Message"required></textarea><br><br>
+        <button type="submit">Send Message</button>
+    </form>
+        <p id="formMsg"></p>
+        <button onclick="clearData()">Clear Data</button>
+</section>
+
+    
+
+<script>
+    function showMessage(){
+        alert("Hello Sameer!👋");
+    }
+    function changeText(){
+        document.getElementById("demo").innerHTML="You clicked the button🎉!"
+    }
+    let dark=false;
+
+    function darkMode(){
+        document.body.classList.toggle("dark");
+    }
+
+    let visible=true;
+
+
+    function toggleInfo(){
+        if(visible){
+            document.getElementById("info").style.display="none";
+            visible=false;
+        } else{
+            document.getElementById("info").style.display="block";
+            visible=true;
+        }
+    }
+    function submitForm(event){
+        event.preventDefault(); //page reload stop
+
+
+        let name=document.getElementById("name").value;
+        let email=document.getElementById("email").value;
+        let message=document.getElementById("message").value;
+
+        
+        localStorage.setItem("name",name);
+        localStorage.setItem("email",email);
+        localStorage.setItem("message",message);
+
+
+        document.getElementById("formMsg").innerHTML=
+                "Thanks " + name +" ! Your message has been received 🎉";
+
+
+
+
+
+
+                console.log(name , email , message);
+    }
+    window.onload=function(){
+        let savedName=localStorage.getItem("name");
+        let savedEmail=localStorage.getItem("email");
+        let savedMessage=localStorage.getItem("message");
+
+
+        if(savedName){
+            document.getElementById("name").value=savedName;
+            document.getElementById("email").value=savedEmail;
+            document.getElementById("message").value=savedMessage;
+        }
+    }
+    function clearData(){
+        localStorage.clear();
+        location.reload();
+    }
+    </script>
+    
+
+
+<footer>
+    <p>© 2026 Sameer|Built with HTML, CSS & JS</p>
+</footer>
+
+</body>
+</html>

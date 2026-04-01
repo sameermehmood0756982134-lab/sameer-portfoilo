@@ -1,0 +1,163 @@
+body{
+    font-family:'poppins', sans-serif;
+    text-align:center;
+    background-color:#f5f5f5;
+}
+header{
+    background:black;
+    color:white;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+nav a{
+    color:white;
+    margin:0 15px;
+    text-decoration:none;
+}
+.hero h1{
+    font-size:50px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+.hero h2{
+    font-size:30px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:18px;
+    margin:10px 0;
+}
+.about, .projects, .contact{
+    padding:30px;
+    text-align:center;
+}
+
+.projects{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+
+}
+.projects .card{
+    margin:10px;
+    padding:20px;
+    background:white;
+    border:1px solid #eee;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0, 0, 0, 0.1);
+    transition:0.3s;
+    width:250px;
+}
+.projects .card p{
+    margin:10px 0;
+}
+h2{
+    font-size:30px;
+    margin-bottom:20px;
+}
+section{
+    opacity:0;
+    transform:translateY(50px);
+    transition:0.6s ease;
+    padding:60px 20px;
+    max-width:1100px;
+    margin:auto;
+    margin-bottom:40px;
+}
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+footer{
+    background:black;
+    color:white;
+    text-align:center;
+    padding:10px;
+}
+nav a:hover{
+    color:#ff4081;
+}
+.projects .card:hover{
+    background:#f9f9f9;
+    cursor:pointer;
+    transform: translateY(-10px) scale(1.05);
+    box-shadow:0 10px 20px rgba(0, 0, 0, 0.2);
+    border:1px solid #ddd;
+}
+nav a, .card, .btn{
+    transition:all 0.3s ease;
+}
+@media (max-width:600px){
+    header{
+        flex-direction:column;
+        text-align:center;
+}
+
+nav{
+    margin-top:10px;
+}
+
+.projects .card{
+    width:80%;
+    margin:10px auto;
+}
+} 
+.hero{
+    background:linear-gradient(to right, blue, purple);
+    color:white;
+    text-align:center;
+    padding:60px;
+} 
+.btn{
+    padding:8px 15px;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+    background:#007bff;
+    color:white;
+    transition:0.3s;
+    box-shadow:0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+     .btn:hover{
+        transform:scale(1.1);
+        background:#0056b3;
+     }
+
+      .dark{
+        background-color:#121212;
+        color:white;
+      }
+      .dark header{
+        background:#1e1e1e;
+      }
+      .dark .card{
+        background:#2a2a2a;
+        color:white;
+      }
+      nav a.active{
+        color:#ff4081;
+      }
+      html{
+        scroll-behavior:smooth;
+      }
+      img{
+        width:150px;
+        border-radius:50%;
+        display:block;
+        margin:20px auto;
+      }
+      hr{
+        border:none;
+        height:2px;
+        background:linear-gradient(to right, transparent, #ff4081, transparent);
+        margin:50px auto;
+        width:80%;
+      }
+  
